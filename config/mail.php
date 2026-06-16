@@ -39,8 +39,7 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
-            'url' => env('MAIL_URL'),
+            'scheme' => env('MAIL_ENCRYPTION') === 'ssl' ? 'smtps' : (env('MAIL_ENCRYPTION') === 'tls' ? 'smtp' : env('MAIL_SCHEME', 'smtp')),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
